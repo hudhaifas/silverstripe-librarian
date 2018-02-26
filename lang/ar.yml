@@ -141,8 +141,6 @@ ar:
     PHOTO: 'صورة'
     # Publisher
     NAME: 'الاسم'
-    ADDRESS: 'العنوان'
-    PHONE: 'الهاتف'
     LOGO: 'الشعار'
     # Patron
     PATRON_TITLE: 'اسم القارئ'

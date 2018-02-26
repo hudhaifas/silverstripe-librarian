@@ -140,8 +140,6 @@ en:
     PHOTO: 'Photo'
     # Publisher
     NAME: 'Name'
-    ADDRESS: 'Addess'
-    PHONE: 'Phone'
     LOGO: 'Logo'
     # Patron
     PATRON_TITLE: 'Patron Name'
@@ -167,4 +165,3 @@ en:
     RETURN: 'Return'
     NO_LENDED_BOOKS: 'No Lend Books'
     DETAILS: 'Details'
-    
