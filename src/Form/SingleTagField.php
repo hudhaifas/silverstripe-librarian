@@ -24,6 +24,13 @@
  * SOFTWARE.
  */
 
+use SilverStripe\ORM\ArrayList;
+use SilverStripe\ORM\DataList;
+use SilverStripe\ORM\DataObject;
+use SilverStripe\ORM\DataObjectInterface;
+use SilverStripe\ORM\SS_List;
+use SilverStripe\View\ArrayData;
+
 /**
  *
  * @author Hudhaifa Shatnawi <hudhaifa.shatnawi@gmail.com>
@@ -64,7 +71,7 @@ class SingleTagField
     /**
      * @return ArrayList
      */
-    protected function getOptions() {
+    protected function getOptions($onlySelected = false) {
         $options = ArrayList::create();
 
         $source = $this->getSource();
@@ -158,5 +165,4 @@ class SingleTagField
 
         $relation->setByIDList(array_filter($values));
     }
-
 }
