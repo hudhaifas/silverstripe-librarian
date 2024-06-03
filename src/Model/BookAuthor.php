@@ -27,7 +27,6 @@
 use SilverStripe\ORM\ArrayList;
 use SilverStripe\ORM\DataObject;
 use HudhaifaS\DOM\Model\ManageableDataObject;
-use HudhaifaS\DOM\Model\SociableDataObject;
 
 /**
  *
@@ -36,7 +35,7 @@ use HudhaifaS\DOM\Model\SociableDataObject;
  */
 class BookAuthor
         extends DataObject
-        implements ManageableDataObject, SociableDataObject {
+        implements ManageableDataObject {
 
     private static $db = array(
         'Prefix' => 'Varchar(255)',
