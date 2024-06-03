@@ -35,7 +35,7 @@ use SilverStripe\Security\Security;
 class BooksPage
         extends DataObjectPage {
 
-    private static $icon = "hudhaifas/silverstripe-collectors: res/images/books.png";
+    private static $icon = "hudhaifas/silverstripe-librarian: res/images/books.png";
     private static $url_segment = 'books';
     private static $menu_title = 'Books';
     private static $allowed_children = array('BookVolumesPage', 'BookAuthorsPage', 'BookPublishersPage', 'BookCategoriesPage', 'BookFormatsPage');

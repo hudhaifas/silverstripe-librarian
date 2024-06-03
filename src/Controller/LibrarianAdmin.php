@@ -49,7 +49,7 @@ class LibrarianAdmin
     );
     private static $url_segment = 'library';
     private static $menu_title = "Library";
-    private static $menu_icon = "hudhaifas/silverstripe-collectors: res/images/books.png";
+    private static $menu_icon = "hudhaifas/silverstripe-librarian: res/images/books.png";
     public $showImportForm = false;
     private static $tree_class = 'Library';
 
