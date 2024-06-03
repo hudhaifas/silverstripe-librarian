@@ -24,6 +24,8 @@
  * SOFTWARE.
  */
 
+use SilverStripe\ORM\Filters\PartialMatchFilter;
+
 /**
  *
  * @author Hudhaifa Shatnawi <hudhaifa.shatnawi@gmail.com>
@@ -35,5 +37,4 @@ class EqualToFilter
     protected function getMatchPattern($value) {
         return "$value";
     }
-
 }
