@@ -41,7 +41,7 @@ class BooksPage
     private static $allowed_children = array('BookVolumesPage', 'BookAuthorsPage', 'BookPublishersPage', 'BookCategoriesPage', 'BookFormatsPage');
     private static $description = 'Adds books page to your library website.';
 
-    public function canCreate($member = false) {
+    public function canCreate($member = null, $context = []) {
         if (!$member || !(is_a($member, 'Member')) || is_numeric($member)) {
             $member = Security::getCurrentUser();
         }
