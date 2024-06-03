@@ -25,6 +25,7 @@
  */
 
 use SilverStripe\ORM\ArrayList;
+use SilverStripe\ORM\DataList;
 use SilverStripe\TagField\TagField;
 use SilverStripe\View\ArrayData;
 
@@ -62,7 +63,7 @@ class AuthorField
     /**
      * @return ArrayList
      */
-    protected function getOptions() {
+    protected function getOptions($onlySelected = false) {
         $options = ArrayList::create();
 
         $source = $this->getSource();
