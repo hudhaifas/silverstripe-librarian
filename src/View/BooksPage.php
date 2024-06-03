@@ -52,13 +52,13 @@ class BooksPage
 }
 
 class BooksPage_Controller
-        extends DataObjectPage_Controller {
+        extends DataObjectPageController {
 
-    protected function getObjectsList() {
+    public function getObjectsList() {
         return DataObject::get('Book');
     }
 
-    protected function searchObjects($list, $keywords) {
+    public function searchObjects($list, $keywords) {
         return $list->filterAny(array(
                     'Name:PartialMatch' => $keywords,
                     'Subject:PartialMatch' => $keywords,

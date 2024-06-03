@@ -52,13 +52,13 @@ class BookAuthorsPage
 }
 
 class BookAuthorsPage_Controller
-        extends DataObjectPage_Controller {
+        extends DataObjectPageController {
 
-    protected function getObjectsList() {
+    public function getObjectsList() {
         return DataObject::get('BookAuthor');
     }
 
-    protected function searchObjects($list, $keywords) {
+    public function searchObjects($list, $keywords) {
         return $list->filterAny(array(
                     'Prefix:PartialMatch' => $keywords,
                     'FirstName:PartialMatch' => $keywords,

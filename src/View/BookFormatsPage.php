@@ -52,13 +52,13 @@ class BookFormatsPage
 }
 
 class BookFormatsPage_Controller
-        extends DataObjectPage_Controller {
+        extends DataObjectPageController {
 
-    protected function getObjectsList() {
+    public function getObjectsList() {
         return DataObject::get('BookFormat');
     }
 
-    protected function searchObjects($list, $keywords) {
+    public function searchObjects($list, $keywords) {
         return $list->filterAny(array(
                     'Title:PartialMatch' => $keywords
         ));

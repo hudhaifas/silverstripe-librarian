@@ -52,13 +52,13 @@ class BookLoansPage
 }
 
 class BookLoansPage_Controller
-        extends DataObjectPage_Controller {
+        extends DataObjectPageController {
 
-    protected function getObjectsList() {
+    public function getObjectsList() {
         return DataObject::get('BookLoan');
     }
 
-    protected function searchObjects($list, $keywords) {
+    public function searchObjects($list, $keywords) {
         return $list->filterAny(array(
                     'LoanDate:PartialMatch' => $keywords,
                     'DueDate:PartialMatch' => $keywords,

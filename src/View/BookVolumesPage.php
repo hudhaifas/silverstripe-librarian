@@ -52,7 +52,7 @@ class BookVolumesPage
 }
 
 class BookVolumesPage_Controller
-        extends DataObjectPage_Controller {
+        extends DataObjectPageController {
 
     private static $allowed_actions = array(
         'catalog',
@@ -61,11 +61,11 @@ class BookVolumesPage_Controller
         'catalog/$ID' => 'catalog',
     );
 
-    protected function getObjectsList() {
+    public function getObjectsList() {
         return DataObject::get('BookVolume');
     }
 
-    protected function searchObjects($list, $keywords) {
+    public function searchObjects($list, $keywords) {
         return $list->filterAny(array(
                     'Name:PartialMatch' => $keywords,
                     'Subject:PartialMatch' => $keywords,
