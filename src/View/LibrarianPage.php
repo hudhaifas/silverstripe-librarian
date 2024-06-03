@@ -105,8 +105,8 @@ class LibrarianPage
 
 }
 
-class LibrarianPage_Controller
-        extends Page_Controller {
+class LibrarianPageController
+        extends PageController {
 
     private static $allowed_actions = array(
         'loans',

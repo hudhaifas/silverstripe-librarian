@@ -51,7 +51,7 @@ class PatronsPage
 
 }
 
-class PatronsPage_Controller
+class PatronsPageController
         extends DataObjectPageController {
 
     public function getObjectsList() {

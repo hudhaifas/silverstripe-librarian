@@ -51,7 +51,7 @@ class BookAuthorsPage
 
 }
 
-class BookAuthorsPage_Controller
+class BookAuthorsPageController
         extends DataObjectPageController {
 
     public function getObjectsList() {

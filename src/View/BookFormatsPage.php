@@ -51,7 +51,7 @@ class BookFormatsPage
 
 }
 
-class BookFormatsPage_Controller
+class BookFormatsPageController
         extends DataObjectPageController {
 
     public function getObjectsList() {

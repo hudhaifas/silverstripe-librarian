@@ -51,7 +51,7 @@ class BookVolumesPage
 
 }
 
-class BookVolumesPage_Controller
+class BookVolumesPageController
         extends DataObjectPageController {
 
     private static $allowed_actions = array(

@@ -51,7 +51,7 @@ class BooksPage
 
 }
 
-class BooksPage_Controller
+class BooksPageController
         extends DataObjectPageController {
 
     public function getObjectsList() {
