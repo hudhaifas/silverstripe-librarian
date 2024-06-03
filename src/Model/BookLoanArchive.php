@@ -24,8 +24,14 @@
  * SOFTWARE.
  */
 
+use SilverStripe\Forms\FieldList;
+use SilverStripe\Forms\ReadonlyField;
+use SilverStripe\Forms\ToggleCompositeField;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\Control\Director;
+use SilverStripe\Security\Member;
+use SilverStripe\Security\Security;
+use SilverStripe\View\Requirements;
 
 /**
  *
@@ -49,7 +55,7 @@ class BookLoanArchive
         'Agent' => 'Varchar(255)',
     );
     private static $has_one = array(
-        'ReturnedBy' => 'Member',
+        'ReturnedBy' => Member::class,
     );
     private static $has_many = array(
     );
@@ -136,7 +142,7 @@ class BookLoanArchive
         $this->LoanDate = $returnedLoan->LoanDate;
         $this->DueDate = $returnedLoan->DueDate;
 
-        $this->ReturnedByID = Member::currentUserID();
+        $this->ReturnedByID = Security::getCurrentUser();
 
         $this->RemoteIP = isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : (Director::is_cli() ? 'CLI' : 'Unknown remote addr');
         $this->Agent = isset($_SERVER['HTTP_USER_AGENT']) ? $_SERVER['HTTP_USER_AGENT'] : '';

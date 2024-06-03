@@ -24,6 +24,9 @@
  * SOFTWARE.
  */
 
+use SilverStripe\Assets\Image;
+use SilverStripe\Core\Manifest\ModuleLoader;
+use SilverStripe\Forms\RequiredFields;
 use SilverStripe\ORM\ArrayList;
 use SilverStripe\ORM\DataObject;
 use HudhaifaS\DOM\Model\ManageableDataObject;
@@ -47,10 +50,10 @@ class Patron
         'MaxLoans' => 'Int', // Max number of book loans
     );
     private static $has_one = array(
-        'Barcode' => 'Image', // Codabar barcode
+        'Barcode' => Image::class, // Codabar barcode
     );
     private static $has_many = array(
-        'Loans' => 'BookLoan'
+        'Loans' => BookLoan::class
     );
     private static $defaults = array(
         'MaxLoans' => 3

@@ -47,7 +47,7 @@ class BookCategory
     private static $has_many = array(
     );
     private static $belongs_many_many = array(
-        'Books' => 'Book',
+        'Books' => Book::class,
     );
     private static $searchable_fields = array(
         'Title',

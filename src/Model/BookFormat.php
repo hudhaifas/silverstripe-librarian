@@ -45,7 +45,7 @@ class BookFormat
     private static $has_one = array(
     );
     private static $has_many = array(
-        'BookCopies' => 'BookCopy',
+        'BookCopies' => BookCopy::class,
     );
     private static $belongs_many_many = array(
     );

@@ -24,10 +24,13 @@
  * SOFTWARE.
  */
 
+use SilverStripe\Assets\Image;
+use SilverStripe\Forms\ListboxField;
 use SilverStripe\ORM\ArrayList;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\Control\Director;
 use HudhaifaS\DOM\Model\ManageableDataObject;
+use SilverStripe\SiteConfig\SiteConfig;
 
 /**
  * This class represents the physical copy part, with a serial number and can be borrowed.
@@ -49,16 +52,16 @@ class BookVolume
         'BookTitle'
     );
     private static $has_one = array(
-        'Barcode' => 'Image',
-        'BookCopy' => 'BookCopy',
-        'Loan' => 'BookLoan'
+        'Barcode' => Image::class,
+        'BookCopy' => BookCopy::class,
+        'Loan' => BookLoan::class
     );
     private static $has_many = array(
     );
     private static $many_many = array(
     );
     private static $belongs_many_many = array(
-        'Catalogs' => 'BooksCatalog',
+        'Catalogs' => BooksCatalog::class,
     );
     private static $indexes = array(
         'SerialNumberIndex' => array(

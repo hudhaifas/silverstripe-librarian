@@ -24,8 +24,13 @@
  * SOFTWARE.
  */
 
+use SilverStripe\Assets\Image;
+use SilverStripe\Core\Convert;
+use SilverStripe\Core\Manifest\ModuleLoader;
 use SilverStripe\ORM\ArrayList;
 use SilverStripe\ORM\DataObject;
+use SilverStripe\ORM\Filters\PartialMatchFilter;
+use SilverStripe\ORM\Search\SearchContext;
 use SilverStripe\TagField\TagField;
 use SilverStripe\Control\Director;
 use HudhaifaS\DOM\Model\ManageableDataObject;
@@ -86,14 +91,14 @@ class Book
         'Overview',
     );
     private static $has_one = array(
-        'Cover' => 'Image',
+        'Cover' => Image::class,
     );
     private static $has_many = array(
-        'BookCopies' => 'BookCopy'
+        'BookCopies' => BookCopy::class
     );
     private static $many_many = array(
-        'Authors' => 'BookAuthor',
-        'Categories' => 'BookCategory',
+        'Authors' => BookAuthor::class,
+        'Categories' => BookCategory::class,
     );
     private static $searchable_fields = array(
         'Name' => array(

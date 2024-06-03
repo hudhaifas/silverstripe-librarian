@@ -24,6 +24,8 @@
  * SOFTWARE.
  */
 
+use SilverStripe\Assets\Image;
+use SilverStripe\Core\Manifest\ModuleLoader;
 use SilverStripe\ORM\ArrayList;
 use SilverStripe\ORM\DataObject;
 use HudhaifaS\DOM\Model\ManageableDataObject;
@@ -48,13 +50,13 @@ class BookCopy
         'Shelf' => 'Varchar(200)',
     );
     private static $has_one = array(
-        'Cover' => 'Image',
-        'Format' => 'BookFormat',
-        'Book' => 'Book',
-        'Publisher' => 'BookPublisher',
+        'Cover' => Image::class,
+        'Format' => BookFormat::class,
+        'Book' => Book::class,
+        'Publisher' => BookPublisher::class,
     );
     private static $has_many = array(
-        'BookVolumes' => 'BookVolume'
+        'BookVolumes' => BookVolume::class
     );
     private static $many_many = array(
     );

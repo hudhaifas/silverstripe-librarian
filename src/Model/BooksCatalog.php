@@ -24,9 +24,11 @@
  * SOFTWARE.
  */
 
+use SilverStripe\Forms\CheckboxSetField;
 use SilverStripe\ORM\ArrayList;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\Control\Director;
+use SilverStripe\ORM\PaginatedList;
 
 /**
  *
@@ -45,7 +47,7 @@ class BooksCatalog
     private static $has_many = array(
     );
     private static $many_many = array(
-        'BookVolumes' => 'BookVolume'
+        'BookVolumes' => BookVolume::class
     );
     private static $belongs_many_many = array(
     );

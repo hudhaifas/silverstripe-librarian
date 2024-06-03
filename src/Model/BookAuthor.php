@@ -24,6 +24,8 @@
  * SOFTWARE.
  */
 
+use SilverStripe\Assets\Image;
+use SilverStripe\Core\Manifest\ModuleLoader;
 use SilverStripe\ORM\ArrayList;
 use SilverStripe\ORM\DataObject;
 use HudhaifaS\DOM\Model\ManageableDataObject;
@@ -49,12 +51,12 @@ class BookAuthor
         'DeathYear' => 'Int',
     );
     private static $has_one = array(
-        'Photo' => 'Image'
+        'Photo' => Image::class
     );
     private static $has_many = array(
     );
     private static $belongs_many_many = array(
-        'Books' => 'Book'
+        'Books' => Book::class
     );
     private static $searchable_fields = array(
         'NickName',
@@ -150,7 +152,7 @@ class BookAuthor
      * Show this DataObejct in the sitemap.xml
      */
     function AbsoluteLink($action = null) {
-        return Director::absoluteURL($this->Link("show/$this->ID"));
+        return \SilverStripe\Control\Director::absoluteURL($this->Link("show/$this->ID"));
     }
 
     public function getTitle() {

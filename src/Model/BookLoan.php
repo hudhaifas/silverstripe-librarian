@@ -24,6 +24,8 @@
  * SOFTWARE.
  */
 
+use SilverStripe\Forms\DropdownField;
+use SilverStripe\Forms\RequiredFields;
 use SilverStripe\ORM\ArrayList;
 use SilverStripe\ORM\DataObject;
 use HudhaifaS\DOM\Model\ManageableDataObject;
@@ -47,8 +49,8 @@ class BookLoan
         'DueDate' => 'Date', // Read Only
     );
     private static $has_one = array(
-        'Book' => 'BookVolume',
-        'Patron' => 'Patron',
+        'Book' => BookVolume::class,
+        'Patron' => Patron::class,
     );
     private static $has_many = array(
     );

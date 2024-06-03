@@ -24,6 +24,8 @@
  * SOFTWARE.
  */
 
+use SilverStripe\Assets\Image;
+use SilverStripe\Core\Manifest\ModuleLoader;
 use SilverStripe\ORM\ArrayList;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\Control\Director;
@@ -49,10 +51,10 @@ class BookPublisher
         'Address'
     );
     private static $has_one = array(
-        'Logo' => 'Image'
+        'Logo' => Image::class
     );
     private static $has_many = array(
-        'BookCopies' => 'BookCopy'
+        'BookCopies' => BookCopy::class
     );
     private static $summary_fields = array(
         'ThumbLogo',
