@@ -26,6 +26,7 @@
 
 use SilverStripe\ORM\ArrayList;
 use SilverStripe\ORM\DataObject;
+use HudhaifaS\DOM\Model\ManageableDataObject;
 
 /**
  * This class represents the person who borrows and uses the services and books of a library. 

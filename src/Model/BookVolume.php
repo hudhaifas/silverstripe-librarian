@@ -27,6 +27,8 @@
 use SilverStripe\ORM\ArrayList;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\Control\Director;
+use HudhaifaS\DOM\Model\ManageableDataObject;
+use HudhaifaS\DOM\Model\SociableDataObject;
 
 /**
  * This class represents the physical copy part, with a serial number and can be borrowed.
@@ -36,7 +38,7 @@ use SilverStripe\Control\Director;
  */
 class BookVolume
         extends DataObject
-        implements ManageableDataObject, SearchableDataObject, SociableDataObject {
+        implements ManageableDataObject, SociableDataObject {
 
     private static $db = array(
         'SerialNumber' => 'Varchar(20)', // Unique serial number

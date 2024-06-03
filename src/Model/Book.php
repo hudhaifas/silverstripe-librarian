@@ -28,6 +28,8 @@ use SilverStripe\ORM\ArrayList;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\TagField\TagField;
 use SilverStripe\Control\Director;
+use HudhaifaS\DOM\Model\ManageableDataObject;
+use HudhaifaS\DOM\Model\SociableDataObject;
 
 /**
  * This class represents a virtual library item, means information about item that may not exist yet or used 
@@ -70,7 +72,7 @@ use SilverStripe\Control\Director;
  */
 class Book
         extends DataObject
-        implements ManageableDataObject, SearchableDataObject, SociableDataObject {
+        implements ManageableDataObject, SociableDataObject {
 
     private static $db = array(
         'Name' => 'Varchar(255)',

@@ -26,6 +26,8 @@
 
 use SilverStripe\ORM\ArrayList;
 use SilverStripe\ORM\DataObject;
+use HudhaifaS\DOM\Model\ManageableDataObject;
+use HudhaifaS\DOM\Model\SociableDataObject;
 
 /**
  * This class represents a copy of the library item (book), and is one or more volumes.
@@ -35,7 +37,7 @@ use SilverStripe\ORM\DataObject;
  */
 class BookCopy
         extends DataObject
-        implements ManageableDataObject, SearchableDataObject, SociableDataObject {
+        implements ManageableDataObject, SociableDataObject {
 
     private static $db = array(
         'ISBN' => 'Varchar(20)', // 13 digit number ex; 978-3-16-148410-0
