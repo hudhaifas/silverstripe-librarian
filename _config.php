@@ -1,3 +1,5 @@
 <?php
 
-LibrarianAdmin::add_extension('SubsiteMenuExtension');
+use SilverStripe\Subsites\Extensions\SubsiteMenuExtension;
+
+LibrarianAdmin::add_extension(SubsiteMenuExtension::class);
