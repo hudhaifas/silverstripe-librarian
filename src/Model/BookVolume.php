@@ -26,6 +26,8 @@
 
 use SilverStripe\Assets\Image;
 use SilverStripe\Forms\ListboxField;
+use SilverStripe\Forms\NumericField;
+use SilverStripe\Forms\TextField;
 use SilverStripe\ORM\ArrayList;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\Control\Director;
@@ -71,11 +73,11 @@ class BookVolume
     );
     private static $searchable_fields = array(
         'SerialNumber' => array(
-            'field' => 'NumericField',
+            'field' => NumericField::class,
             'filter' => 'PartialMatchFilter',
         ),
         'BookTitle' => array(
-            'field' => 'TextField',
+            'field' => TextField::class,
             'filter' => 'PartialMatchFilter',
         )
     );

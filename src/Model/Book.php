@@ -27,6 +27,7 @@
 use SilverStripe\Assets\Image;
 use SilverStripe\Core\Convert;
 use SilverStripe\Core\Manifest\ModuleLoader;
+use SilverStripe\Forms\TextField;
 use SilverStripe\ORM\ArrayList;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\ORM\Filters\PartialMatchFilter;
@@ -102,11 +103,11 @@ class Book
     );
     private static $searchable_fields = array(
         'Name' => array(
-            'field' => 'TextField',
+            'field' => TextField::class,
             'filter' => 'PartialMatchFilter',
         ),
         'Authors.LastName' => array(
-            'field' => 'TextField',
+            'field' => TextField::class,
             'filter' => 'PartialMatchFilter',
         ),
     );
