@@ -46,7 +46,7 @@ class PatronsPage
             $member = Security::getCurrentUser();
         }
 
-        return (DataObject::get($this->owner->class)->count() > 0) ? false : true;
+        return (PatronsPage::get()->count() > 0) ? false : true;
     }
 
 }

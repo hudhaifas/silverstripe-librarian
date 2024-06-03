@@ -46,7 +46,7 @@ class BookVolumesPage
             $member = Security::getCurrentUser();
         }
 
-        return (DataObject::get($this->owner->class)->count() > 0) ? false : true;
+        return (BookVolumesPage::get()->count() > 0) ? false : true;
     }
 
 }

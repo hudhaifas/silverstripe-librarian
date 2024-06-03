@@ -46,7 +46,7 @@ class BookFormatsPage
             $member = Security::getCurrentUser();
         }
 
-        return (DataObject::get($this->owner->class)->count() > 0) ? false : true;
+        return (BookFormatsPage::get()->count() > 0) ? false : true;
     }
 
 }

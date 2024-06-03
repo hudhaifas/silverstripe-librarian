@@ -69,7 +69,7 @@ class LibrarianPage
             $member = Security::getCurrentUser();
         }
 
-        return (DataObject::get($this->owner->class)->count() > 0) ? false : true;
+        return (LibrarianPage::get()->count() > 0) ? false : true;
     }
 
     protected function onBeforeWrite() {

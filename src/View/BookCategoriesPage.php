@@ -46,7 +46,7 @@ class BookCategoriesPage
             $member = Security::getCurrentUser();
         }
 
-        return (DataObject::get($this->owner->class)->count() > 0) ? false : true;
+        return (BookCategoriesPage::get()->count() > 0) ? false : true;
     }
 
 }

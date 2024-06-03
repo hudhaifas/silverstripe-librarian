@@ -46,7 +46,7 @@ class BookLoansPage
             $member = Security::getCurrentUser();
         }
 
-        return (DataObject::get($this->owner->class)->count() > 0) ? false : true;
+        return (BookLoansPage::get()->count() > 0) ? false : true;
     }
 
 }
