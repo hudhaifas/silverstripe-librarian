@@ -66,7 +66,7 @@ class BookVolume
     private static $indexes = array(
         'SerialNumberIndex' => array(
             'type' => 'unique',
-            'value' => '"SerialNumber"'
+            'columns' => array('SerialNumber')
         )
     );
     private static $searchable_fields = array(
