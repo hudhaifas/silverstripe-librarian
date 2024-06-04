@@ -1,7 +1,7 @@
 {
     "name": "hudhaifas/silverstripe-librarian",
     "description": "Complete solution for small and medium libraries.",
-    "type": "silverstripe-module",
+    "type": "silverstripe-vendormodule",
     "homepage": "https://github.com/hudhaifas/silverstripe-librarian",
     "keywords": ["silverstripe", "library", "librarian", "book"],
     "license": "MIT",
