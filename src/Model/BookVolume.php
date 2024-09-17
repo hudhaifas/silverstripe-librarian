@@ -246,7 +246,7 @@ class BookVolume
     }
 
     public function getObjectRelated() {
-        return BookVolume::get()->sort('RAND()');
+        return BookVolume::get()->orderBy('RAND()');
     }
 
     public function getObjectSummary() {
@@ -372,7 +372,7 @@ class BookVolume
     }
 
     public function getRelated() {
-        return BookVolume::get()->sort('RAND()');
+        return BookVolume::get()->orderBy('RAND()');
     }
 
     /// Book Copy ///

@@ -113,7 +113,7 @@ class BookCategory
     }
 
     public function getObjectRelated() {
-        return BookCategory::get()->sort('RAND()');
+        return BookCategory::get()->orderBy('RAND()');
     }
 
     public function getObjectSummary() {
@@ -173,7 +173,7 @@ class BookCategory
 
     public function getRandomBooks($num = 2) {
         $books = array();
-        foreach ($this->Books()->sort('RAND()') as $book) {
+        foreach ($this->Books()->orderBy('RAND()') as $book) {
             $books[] = $book;
         }
 
@@ -183,8 +183,8 @@ class BookCategory
     public function getRandomVolumes() {
         $volumes = array();
 
-        foreach ($this->Books()->sort('RAND()') as $book) {
-            foreach ($this->BookCopies()->sort('RAND()') as $copy) {
+        foreach ($this->Books()->orderBy('RAND()') as $book) {
+            foreach ($this->BookCopies()->orderBy('RAND()') as $copy) {
                 foreach ($copy->BookVolumes() as $volume) {
                     if ($includeReferences || !$volume->IsReference()) {
                         $volumes[] = $volume;
@@ -192,7 +192,7 @@ class BookCategory
                 }
             }
         }
-        foreach ($this->BookVolumes()->sort('RAND()') as $volume) {
+        foreach ($this->BookVolumes()->orderBy('RAND()') as $volume) {
             if ($includeReferences || !$volume->IsReference()) {
                 $volumes[] = $volume;
             }

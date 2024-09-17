@@ -326,7 +326,7 @@ class LibrarianPageController
             $authors = BookAuthor::get()
                     ->setQueriedColumns(['ID', 'Title', 'Count(*)'])
                     ->leftJoin('Book_Authors', 'ba.BookAuthorID = BookAuthor.ID', 'ba')
-                    ->sort('Count(*) DESC')
+                    ->orderBy('Count(*) DESC')
                     ->alterDataQuery(function($query) {
                 $query->groupBy('BookAuthor.ID');
             });
@@ -343,7 +343,7 @@ class LibrarianPageController
             $categories = BookCategory::get()
                     ->setQueriedColumns(['ID', 'Title', 'Count(*)'])
                     ->leftJoin('Book_Categories', 'bc.BookCategoryID = BookCategory.ID', 'bc')
-                    ->sort('Count(*) DESC')
+                    ->orderBy('Count(*) DESC')
                     ->alterDataQuery(function($query) {
                 $query->groupBy('BookCategory.ID');
             });
@@ -357,7 +357,7 @@ class LibrarianPageController
 //        $publishers = BookPublisher::get()
 //                ->setQueriedColumns(['ID', 'Title', 'Count(*)'])
 //                ->leftJoin('Book_Authors', 'ba.BookPublisherID = BookPublisher.ID', 'ba')
-//                ->sort('Count(*) DESC')
+//                ->orderBy('Count(*) DESC')
 //                ->alterDataQuery(function($query) {
 //            $query->groupBy('BookPublisher.ID');
 //        });
@@ -382,7 +382,7 @@ class LibrarianPageController
     }
 
     public function getLatestBooks() {
-        return Book::get()->filter(array())->sort('Created DESC');
+        return Book::get()->filter(array())->orderBy('Created DESC');
     }
 
     public function getBookCopies($BookID) {

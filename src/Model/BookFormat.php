@@ -136,7 +136,7 @@ class BookFormat
     }
 
     public function getObjectRelated() {
-        return BookCategory::get()->sort('RAND()');
+        return BookCategory::get()->orderBy('RAND()');
     }
 
     public function getObjectSummary() {

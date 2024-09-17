@@ -189,7 +189,7 @@ class BookAuthor
     }
 
     public function getObjectRelated() {
-        return BookAuthor::get()->sort('RAND()');
+        return BookAuthor::get()->orderBy('RAND()');
     }
 
     public function getObjectSummary() {

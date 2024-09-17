@@ -136,7 +136,7 @@ class BooksCatalog
     public function getRandomVolumes($includeReferences = true) {
         $volumes = array();
 
-        foreach ($this->BookVolumes()->sort('RAND()') as $volume) {
+        foreach ($this->BookVolumes()->orderBy('RAND()') as $volume) {
             if ($includeReferences || !$volume->IsReference()) {
                 $volumes[] = $volume;
             }

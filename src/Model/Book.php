@@ -294,7 +294,7 @@ class Book
 //        }
 //
 //        return new ArrayList($releated);
-        return Book::get()->sort('RAND()');
+        return Book::get()->orderBy('RAND()');
     }
 
     public function getObjectSummary() {
@@ -371,12 +371,12 @@ class Book
 //        }
 //
 //        return new ArrayList($releated);
-        return Book::get()->sort('RAND()');
+        return Book::get()->orderBy('RAND()');
     }
 
     public function getRandomCopies($num = 2) {
         $copies = array();
-        foreach ($this->BookCopies()->sort('RAND()') as $copy) {
+        foreach ($this->BookCopies()->orderBy('RAND()') as $copy) {
             $copies[] = $copy;
         }
 
@@ -385,7 +385,7 @@ class Book
 
     public function getRandomCategories($num = 3) {
         $categories = array();
-        foreach ($this->Categories()->sort('RAND()') as $category) {
+        foreach ($this->Categories()->orderBy('RAND()') as $category) {
             $categories[] = $category;
         }
 

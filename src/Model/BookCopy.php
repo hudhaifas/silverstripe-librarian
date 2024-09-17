@@ -295,7 +295,7 @@ class BookCopy
 
     public function getRandomVolumes($num = 2) {
         $volumes = array();
-        foreach ($this->BookVolumes()->sort('RAND()') as $volume) {
+        foreach ($this->BookVolumes()->orderBy('RAND()') as $volume) {
             $volumes[] = $volume;
         }
 
