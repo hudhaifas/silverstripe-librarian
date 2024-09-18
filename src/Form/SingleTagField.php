@@ -74,7 +74,7 @@ class SingleTagField
     protected function getOptions($onlySelected = false) {
         $options = ArrayList::create();
 
-        $source = $this->getSource();
+        $source = $this->getSourceList();
 
         if (!$source) {
             $source = new ArrayList();
