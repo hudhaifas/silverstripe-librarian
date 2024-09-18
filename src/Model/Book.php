@@ -2,19 +2,19 @@
 
 /*
  * MIT License
- *  
+ *
  * Copyright (c) 2016 Hudhaifa Shatnawi
- * 
+ *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
  * in the Software without restriction, including without limitation the rights
  * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
  * copies of the Software, and to permit persons to whom the Software is
  * furnished to do so, subject to the following conditions:
- * 
+ *
  * The above copyright notice and this permission notice shall be included in all
  * copies or substantial portions of the Software.
- * 
+ *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  *  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -28,6 +28,7 @@ use SilverStripe\Assets\Image;
 use SilverStripe\Core\Convert;
 use SilverStripe\Core\Manifest\ModuleLoader;
 use SilverStripe\Forms\TextField;
+use SilverStripe\Forms\NumericField;
 use SilverStripe\ORM\ArrayList;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\ORM\Filters\PartialMatchFilter;
@@ -35,13 +36,14 @@ use SilverStripe\ORM\Search\SearchContext;
 use SilverStripe\TagField\TagField;
 use SilverStripe\Control\Director;
 use HudhaifaS\DOM\Model\ManageableDataObject;
+use HudhaifaS\Forms\FrontendImageField;
 
 /**
- * This class represents a virtual library item, means information about item that may not exist yet or used 
+ * This class represents a virtual library item, means information about item that may not exist yet or used
  * to be exist in the library, regardless the publisher, the publish year or the number of pages and volumes.
  * The BookCopy represent an exisit copy of this item and the BookVolume class represents the phisical item.
- * 
- * - Book: 
+ *
+ * - Book:
  *   * Name: Hamlet
  *   * Author: William Shakespeare
  *   * Authoring Year: 1605
@@ -49,7 +51,7 @@ use HudhaifaS\DOM\Model\ManageableDataObject;
  *   - Copies:
  *     - 1
  *       * ISBN: 978-0812036381
- *       * Publish Year: 1986 
+ *       * Publish Year: 1986
  *       * Edition: 86
  *       * Publisher: Barron's Educational Series
  *       * Format: Paperback
@@ -71,7 +73,7 @@ use HudhaifaS\DOM\Model\ManageableDataObject;
  *       * Edition: 58
  *       * Publisher: Washington Square Press
  *       * Format: Paperback
- * 
+ *
  * @author Hudhaifa Shatnawi <hudhaifa.shatnawi@gmail.com>
  * @version 1.0, Aug 27, 2016 - 9:24:49 AM
  */
@@ -117,6 +119,13 @@ class Book
         'Language',
         'BookCopies.Count'
     );
+    private static $progress_fields = [
+        'Name' => TextField::class,
+        'Subject' => TextField::class,
+        'Overview' => TextField::class,
+        'OriginalPublish' => NumericField::class,
+        'Cover' => FrontendImageField::class,
+    ];
 
     public function fieldLabels($includerelations = true) {
         $labels = parent::fieldLabels($includerelations);
@@ -252,7 +261,7 @@ class Book
         );
     }
 
-    //////// ManageableDataObject //////// 
+    //////// ManageableDataObject ////////
     public function getObjectTitle() {
         $title = $this->getTitle();
         return $title;
@@ -263,7 +272,7 @@ class Book
     }
 
     public function getObjectEditableImageName() {
-        
+
     }
 
     public function getObjectImage() {
@@ -283,7 +292,7 @@ class Book
     }
 
     public function getObjectNav() {
-        
+
     }
 
     public function getObjectRelated() {
@@ -328,7 +337,7 @@ class Book
         return $this->canView();
     }
 
-    //////// SearchableDataObject //////// 
+    //////// SearchableDataObject ////////
     public function getObjectRichSnippets() {
         $schema = array();
 
@@ -354,7 +363,7 @@ class Book
         return Convert::array2json($schema);
     }
 
-    //////// SociableDataObject //////// 
+    //////// SociableDataObject ////////
     public function getSocialDescription() {
         if ($this->Overview) {
             return strip_tags($this->Overview);

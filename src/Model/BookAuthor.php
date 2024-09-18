@@ -2,19 +2,19 @@
 
 /*
  * MIT License
- *  
+ *
  * Copyright (c) 2016 Hudhaifa Shatnawi
- * 
+ *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
  * in the Software without restriction, including without limitation the rights
  * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
  * copies of the Software, and to permit persons to whom the Software is
  * furnished to do so, subject to the following conditions:
- * 
+ *
  * The above copyright notice and this permission notice shall be included in all
  * copies or substantial portions of the Software.
- * 
+ *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  *  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -29,6 +29,9 @@ use SilverStripe\Core\Manifest\ModuleLoader;
 use SilverStripe\ORM\ArrayList;
 use SilverStripe\ORM\DataObject;
 use HudhaifaS\DOM\Model\ManageableDataObject;
+use SilverStripe\Forms\TextField;
+use SilverStripe\Forms\NumericField;
+use HudhaifaS\Forms\FrontendImageField;
 
 /**
  *
@@ -76,6 +79,12 @@ class BookAuthor
         'ThumbPhoto' => 'Photo',
         'Books.Count' => 'Number Of Books',
     );
+    private static $progress_fields = [
+        'FirstName' => TextField::class,
+        'LastName' => TextField::class,
+        'BirthYear' => NumericField::class,
+        'Photo' => FrontendImageField::class,
+    ];
 
     public function fieldLabels($includerelations = true) {
         $labels = parent::fieldLabels($includerelations);
@@ -169,7 +178,7 @@ class BookAuthor
     }
 
     public function getObjectEditableImageName() {
-        
+
     }
 
     public function getObjectImage() {
@@ -185,7 +194,7 @@ class BookAuthor
     }
 
     public function getObjectNav() {
-        
+
     }
 
     public function getObjectRelated() {
@@ -231,12 +240,12 @@ class BookAuthor
         return $this->canView();
     }
 
-    //////// SearchableDataObject //////// 
+    //////// SearchableDataObject ////////
     public function getObjectRichSnippets() {
-        
+
     }
 
-    //////// SociableDataObject //////// 
+    //////// SociableDataObject ////////
     public function getSocialDescription() {
         if ($this->Biography) {
             return strip_tags($this->Biography);
@@ -297,7 +306,7 @@ class BookAuthor
 
     public function booksID() {
         foreach ($this->Books() as $book) {
-            
+
         }
     }
 

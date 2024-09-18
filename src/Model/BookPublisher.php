@@ -2,19 +2,19 @@
 
 /*
  * MIT License
- *  
+ *
  * Copyright (c) 2016 Hudhaifa Shatnawi
- * 
+ *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
  * in the Software without restriction, including without limitation the rights
  * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
  * copies of the Software, and to permit persons to whom the Software is
  * furnished to do so, subject to the following conditions:
- * 
+ *
  * The above copyright notice and this permission notice shall be included in all
  * copies or substantial portions of the Software.
- * 
+ *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  *  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -30,6 +30,8 @@ use SilverStripe\ORM\ArrayList;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\Control\Director;
 use HudhaifaS\DOM\Model\ManageableDataObject;
+use SilverStripe\Forms\TextField;
+use HudhaifaS\Forms\FrontendImageField;
 
 /**
  *
@@ -68,6 +70,12 @@ class BookPublisher
         'ThumbLogo' => 'Logo',
         'BookCopies.Count' => 'Number Of Copies'
     );
+    private static $progress_fields = [
+        'Name' => TextField::class,
+        'Address' => TextField::class,
+        'Phone' => TextField::class,
+        'Logo' => FrontendImageField::class,
+    ];
 
     public function fieldLabels($includerelations = true) {
         $labels = parent::fieldLabels($includerelations);
@@ -112,7 +120,7 @@ class BookPublisher
 
     //////// ManageableDataObject ////////
     public function getObjectDefaultImage() {
-        return ModuleLoader::getModule('hudhaifas/silverstripe-librarian')->getResource('res/images/default-author.png')->getURL();
+        return ModuleLoader::getModule('hudhaifas/silverstripe-librarian')->getResource('res/images/default-publisher.png')->getURL();
     }
 
     public function getObjectEditLink() {
@@ -120,7 +128,7 @@ class BookPublisher
     }
 
     public function getObjectEditableImageName() {
-        
+
     }
 
     public function getObjectImage() {
@@ -136,7 +144,7 @@ class BookPublisher
     }
 
     public function getObjectNav() {
-        
+
     }
 
     public function getObjectRelated() {
@@ -191,12 +199,12 @@ class BookPublisher
         return $this->canView();
     }
 
-    //////// SearchableDataObject //////// 
+    //////// SearchableDataObject ////////
     public function getObjectRichSnippets() {
-        
+
     }
 
-    //////// SociableDataObject //////// 
+    //////// SociableDataObject ////////
     public function getSocialDescription() {
         if ($this->Description) {
             return strip_tags($this->Description);
