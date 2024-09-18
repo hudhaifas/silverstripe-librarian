@@ -2,19 +2,19 @@
 
 /*
  * MIT License
- *  
+ *
  * Copyright (c) 2016 Hudhaifa Shatnawi
- * 
+ *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
  * in the Software without restriction, including without limitation the rights
  * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
  * copies of the Software, and to permit persons to whom the Software is
  * furnished to do so, subject to the following conditions:
- * 
+ *
  * The above copyright notice and this permission notice shall be included in all
  * copies or substantial portions of the Software.
- * 
+ *
  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
  *  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -33,10 +33,12 @@ use SilverStripe\ORM\DataObject;
 use SilverStripe\Control\Director;
 use HudhaifaS\DOM\Model\ManageableDataObject;
 use SilverStripe\SiteConfig\SiteConfig;
+use SilverStripe\ORM\Filters\PartialMatchFilter;
+use SilverStripe\ORM\Search\SearchContext;
 
 /**
  * This class represents the physical copy part, with a serial number and can be borrowed.
- * 
+ *
  * @author Hudhaifa Shatnawi <hudhaifa.shatnawi@gmail.com>
  * @version 1.0, Aug 27, 2016 - 9:58:57 AM
  */
@@ -218,7 +220,7 @@ class BookVolume
 
     //////// ManageableDataObject ////////
     public function getObjectDefaultImage() {
-        
+
     }
 
     public function getObjectEditLink() {
@@ -226,7 +228,7 @@ class BookVolume
     }
 
     public function getObjectEditableImageName() {
-        
+
     }
 
     public function getObjectImage() {
@@ -242,7 +244,7 @@ class BookVolume
     }
 
     public function getObjectNav() {
-        
+
     }
 
     public function getObjectRelated() {
@@ -276,7 +278,7 @@ class BookVolume
         return $this->canView();
     }
 
-    //////// SearchableDataObject //////// 
+    //////// SearchableDataObject ////////
     public function getObjectRichSnippets() {
         $schema = array();
 
@@ -340,7 +342,7 @@ class BookVolume
 //        return Convert::array2json($schema);
     }
 
-    //////// SociableDataObject //////// 
+    //////// SociableDataObject ////////
     public function getSocialDescription() {
         if ($this->getOverview()) {
             return strip_tags($this->getOverview());
