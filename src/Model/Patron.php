@@ -146,30 +146,51 @@ class Patron
     }
 
     public function getObjectTabs() {
-        $lists = array();
+        $lists = [];
 
         if ($this->Biography) {
-            $lists[] = array(
+            $lists[] = [
+                'Key' => 'biography',
                 'Title' => _t("Librarian.AUTHOR_OVERVIEW", "Author Overview"),
-                'Content' => $this->Biography
-            );
+            ];
         }
 
-        $loans = $this->Loans();
-        if ($loans->Count()) {
-            $lists[] = array(
-                'Title' => _t("Librarian.LOANS", "Loans") . " ({$loans->Count()})",
-                'Content' => $this
-                        ->customise(array(
-                            'Results' => $loans
-                        ))
-                        ->renderWith('Includes/List_Grid')
-            );
+        if ($this->Loans()->Count()) {
+            $lists[] = [
+                'Key' => 'loans',
+                'Title' => _t("Librarian.LOANS", "Loans") . " ({$this->Loans()->Count()})",
+            ];
         }
 
         $this->extend('extraTabs', $lists);
 
-        return new ArrayList($lists);
+        return $lists;
+    }
+
+    public function getObjectTabContent($tabKey, $page = 1) {
+        switch ($tabKey) {
+            case 'biography':
+                return $this->Biography;
+
+            case 'loans':
+                $loans = $this->Loans();
+                if ($loans->Count()) {
+                    return $this
+                        ->customise([
+                            'Results' => $loans
+                        ])
+                        ->renderWith('Includes/List_Grid');
+                }
+                break;
+
+            default:
+                $results = $this->extend('extraTabContent', $tabKey);
+                if (!empty($results)) {
+                    return $results[0];
+                }
+        }
+
+        return '';
     }
 
     public function getObjectTitle() {

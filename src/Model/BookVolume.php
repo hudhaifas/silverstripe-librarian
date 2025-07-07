@@ -256,18 +256,33 @@ class BookVolume
     }
 
     public function getObjectTabs() {
-        $lists = array();
+        $lists = [];
 
         if ($this->getOverview()) {
-            $lists[] = array(
+            $lists[] = [
+                'Key' => 'overview',
                 'Title' => _t("Librarian.BOOK_OVERVIEW", "Book Overview"),
-                'Content' => $this->getOverview()
-            );
+            ];
         }
 
         $this->extend('extraTabs', $lists);
 
-        return new ArrayList($lists);
+        return $lists;
+    }
+
+    public function getObjectTabContent($tabKey, $page = 1) {
+        switch ($tabKey) {
+            case 'overview':
+                return $this->getOverview();
+
+            default:
+                $results = $this->extend('extraTabContent', $tabKey);
+                if (!empty($results)) {
+                    return $results[0];
+                }
+        }
+
+        return '';
     }
 
     public function getObjectTitle() {

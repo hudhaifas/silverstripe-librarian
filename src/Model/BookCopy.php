@@ -222,6 +222,9 @@ class BookCopy
         
     }
 
+    public function getObjectTabContent($tabKey, $page = 1) {
+    }
+
     public function getObjectTitle() {
         return $this->Title;
     }

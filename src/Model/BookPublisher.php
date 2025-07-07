@@ -172,23 +172,41 @@ class BookPublisher
     }
 
     public function getObjectTabs() {
-        $lists = array();
+        $lists = [];
 
-        $books = $this->BookCopies();
-        if ($books->Count()) {
-            $lists[] = array(
-                'Title' => _t("Librarian.BOOKS", "Books") . " ({$books->Count()})",
-                'Content' => $this
-                        ->customise(array(
-                            'Results' => $books
-                        ))
-                        ->renderWith('Includes/List_Grid')
-            );
+        if ($this->BookCopies()->Count()) {
+            $lists[] = [
+                'Key' => 'books',
+                'Title' => _t("Librarian.BOOKS", "Books") . " ({$this->BookCopies()->Count()})",
+            ];
         }
 
         $this->extend('extraTabs', $lists);
 
-        return new ArrayList($lists);
+        return $lists;
+    }
+
+    public function getObjectTabContent($tabKey, $page = 1) {
+        switch ($tabKey) {
+            case 'books':
+                $books = $this->BookCopies();
+                if ($books->Count()) {
+                    return $this
+                        ->customise([
+                            'Results' => $books
+                        ])
+                        ->renderWith('Includes/List_Grid');
+                }
+                break;
+
+            default:
+                $results = $this->extend('extraTabContent', $tabKey);
+                if (!empty($results)) {
+                    return $results[0];
+                }
+        }
+
+        return '';
     }
 
     public function getObjectTitle() {
