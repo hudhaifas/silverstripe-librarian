@@ -20,8 +20,8 @@
         "silverstripe/cms": "^6",
         "silverstripe/tagfield": "^4",
         "hudhaifas/silverstripe-dataobject-manager": "^6.0",
-        "hudhaifas/silverstripe-barcode": "^6.0",
-        "hudhaifas/silverstripe-watermarking": "^6.0"
+        "hudhaifas-forks/silverstripe-barcode": "^6.0",
+        "hudhaifas-forks/silverstripe-watermarking": "^6.0"
     },
     "extra": {
         "installer-name": "librarian",
