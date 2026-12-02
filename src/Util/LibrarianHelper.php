@@ -24,6 +24,7 @@
  * SOFTWARE.
  */
 
+use HudhaifaS\Barcode\Codabar;
 use SilverStripe\Model\List\ArrayList;
 use SilverStripe\Model\List\PaginatedList;
 use SilverStripe\Control\Director;

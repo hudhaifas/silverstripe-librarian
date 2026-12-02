@@ -24,6 +24,8 @@
  * SOFTWARE.
  */
 
+use HudhaifaS\Barcode\Codabar;
+use HudhaifaS\Barcode\Util\CodabarNumber;
 use Symfony\Component\Console\Input\InputInterface;
 use SilverStripe\PolyExecution\PolyOutput;
 use Symfony\Component\Console\Command\Command;

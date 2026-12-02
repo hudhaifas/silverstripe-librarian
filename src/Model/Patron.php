@@ -24,6 +24,7 @@
  * SOFTWARE.
  */
 
+use HudhaifaS\Barcode\Util\CodabarNumber;
 use SilverStripe\Forms\Validation\RequiredFieldsValidator;
 use SilverStripe\Model\List\ArrayList;
 use SilverStripe\Assets\Image;
