@@ -314,24 +314,48 @@ class Book
     public function getObjectTabs() {
         $lists = array();
 
-        $copies = $this->BookCopies();
-        if ($copies->Count()) {
+        $items = $this->BookCopies();
+        if ($items->Count()) {
             $lists[] = array(
-                'Title' => _t("Librarian.BOOK_COPIES", "Book Copies") . " ({$copies->Count()})",
-                'Content' => $this->renderWith('Includes\Book_Copies')
+                'Key' => 'copies',
+                'Title' => _t("Librarian.BOOK_COPIES", "Book Copies") . " ({$items->Count()})"
             );
         }
 
         if ($this->Overview) {
             $lists[] = array(
-                'Title' => _t("Librarian.BOOK_OVERVIEW", "Book Overview"),
-                'Content' => $this->Overview
+                'Key' => 'overview',
+                'Title' => _t("Librarian.BOOK_OVERVIEW", "Book Overview")
             );
         }
 
         $this->extend('extraTabs', $lists);
 
-        return new ArrayList($lists);
+        return $lists;
+    }
+
+    public function getObjectTabContent($tabKey, $page = 1) {
+        switch ($tabKey) {
+            case 'copies':
+                if ($this->BookCopies()->Count()) {
+                    return $this->renderWith('Includes\Book_Copies');
+                }
+                break;
+
+            case 'overview':
+                if ($this->Overview) {
+                    return $this->Overview;
+                }
+                break;
+
+            default:
+                $results = $this->extend('extraTabContent', $tabKey);
+                if (!empty($results)) {
+                    return $results[0];
+                }
+        }
+
+        return '';
     }
 
     public function canPublicView() {

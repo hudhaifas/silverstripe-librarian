@@ -133,21 +133,40 @@ class BookFormat
     public function getObjectTabs() {
         $lists = array();
 
-        $books = $this->Books();
-        if ($books->Count()) {
+        $items = $this->Books();
+        if ($items->Count()) {
             $lists[] = array(
-                'Title' => _t("Librarian.BOOKS", "Books") . " ({$books->Count()})",
-                'Content' => $this
-                        ->customise(array(
-                            'Results' => $books
-                        ))
-                        ->renderWith('Includes/List_Grid')
+                'Key' => 'books',
+                'Title' => _t("Librarian.BOOKS", "Books") . " ({$items->Count()})"
             );
         }
 
         $this->extend('extraTabs', $lists);
 
-        return new ArrayList($lists);
+        return $lists;
+    }
+
+    public function getObjectTabContent($tabKey, $page = 1) {
+        switch ($tabKey) {
+            case 'books':
+                $items = $this->Books();
+                if ($items->Count()) {
+                    return $this
+                                    ->customise(array(
+                                        'Results' => $items
+                                    ))
+                                    ->renderWith('Includes/List_Grid');
+                }
+                break;
+
+            default:
+                $results = $this->extend('extraTabContent', $tabKey);
+                if (!empty($results)) {
+                    return $results[0];
+                }
+        }
+
+        return '';
     }
 
     public function getObjectTitle() {

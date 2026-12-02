@@ -153,26 +153,51 @@ class Patron
 
         if ($this->Biography) {
             $lists[] = array(
-                'Title' => _t("Librarian.AUTHOR_OVERVIEW", "Author Overview"),
-                'Content' => $this->Biography
+                'Key' => 'overview',
+                'Title' => _t("Librarian.AUTHOR_OVERVIEW", "Author Overview")
             );
         }
 
-        $loans = $this->Loans();
-        if ($loans->Count()) {
+        $items = $this->Loans();
+        if ($items->Count()) {
             $lists[] = array(
-                'Title' => _t("Librarian.LOANS", "Loans") . " ({$loans->Count()})",
-                'Content' => $this
-                        ->customise(array(
-                            'Results' => $loans
-                        ))
-                        ->renderWith('Includes/List_Grid')
+                'Key' => 'loans',
+                'Title' => _t("Librarian.LOANS", "Loans") . " ({$items->Count()})"
             );
         }
 
         $this->extend('extraTabs', $lists);
 
-        return new ArrayList($lists);
+        return $lists;
+    }
+
+    public function getObjectTabContent($tabKey, $page = 1) {
+        switch ($tabKey) {
+            case 'overview':
+                if ($this->Biography) {
+                    return $this->Biography;
+                }
+                break;
+
+            case 'loans':
+                $items = $this->Loans();
+                if ($items->Count()) {
+                    return $this
+                                    ->customise(array(
+                                        'Results' => $items
+                                    ))
+                                    ->renderWith('Includes/List_Grid');
+                }
+                break;
+
+            default:
+                $results = $this->extend('extraTabContent', $tabKey);
+                if (!empty($results)) {
+                    return $results[0];
+                }
+        }
+
+        return '';
     }
 
     public function getObjectTitle() {

@@ -214,13 +214,28 @@ class BookLoan
         $lists = array();
 
         $lists[] = array(
-            'Title' => _t("Librarian.DETAILS", "Details"),
-            'Content' => $this->renderWith('Includes\BookLoan_Details')
+            'Key' => 'details',
+            'Title' => _t("Librarian.DETAILS", "Details")
         );
 
         $this->extend('extraTabs', $lists);
 
-        return new ArrayList($lists);
+        return $lists;
+    }
+
+    public function getObjectTabContent($tabKey, $page = 1) {
+        switch ($tabKey) {
+            case 'details':
+                return $this->renderWith('Includes\BookLoan_Details');
+
+            default:
+                $results = $this->extend('extraTabContent', $tabKey);
+                if (!empty($results)) {
+                    return $results[0];
+                }
+        }
+
+        return '';
     }
 
     public function getObjectTitle() {
