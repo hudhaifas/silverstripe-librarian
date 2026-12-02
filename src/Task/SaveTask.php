@@ -24,6 +24,10 @@
  * SOFTWARE.
  */
 
+use Symfony\Component\Console\Input\InputInterface;
+use SilverStripe\PolyExecution\PolyOutput;
+use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Input\InputOption;
 use SilverStripe\Dev\BuildTask;
 use SilverStripe\ORM\DataObject;
 
@@ -35,18 +39,23 @@ use SilverStripe\ORM\DataObject;
 class SaveTask
         extends BuildTask {
 
-    protected $title = 'Save Dataobject';
-    protected $description = 'Resave data objects to call onBeforeWrite';
+    protected string $title = 'Save Dataobject';
+    protected static string $description = 'Resave data objects to call onBeforeWrite';
 
-    public function run($request) {
-        $clazz = $request->getVar('c');
+    protected function execute(InputInterface $input, PolyOutput $output): int
+    {
+        $clazz = $input->getOption('c');
         $objects = DataObject::get($clazz);
-
         foreach ($objects as $object) {
             echo $object->getTitle() . "<br />";
             $object->onBeforeWrite();
             $object->write();
         }
+        return Command::SUCCESS;
+    }
+    public function getOptions(): array
+    {
+        return [new InputOption('c', null, InputOption::VALUE_REQUIRED, 'Class name of the objects to save')];
     }
 
 }

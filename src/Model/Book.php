@@ -24,12 +24,11 @@
  * SOFTWARE.
  */
 
+use SilverStripe\Model\List\ArrayList;
 use SilverStripe\Assets\Image;
-use SilverStripe\Core\Convert;
 use SilverStripe\Core\Manifest\ModuleLoader;
 use SilverStripe\Forms\TextField;
 use SilverStripe\Forms\NumericField;
-use SilverStripe\ORM\ArrayList;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\ORM\Filters\PartialMatchFilter;
 use SilverStripe\ORM\Search\SearchContext;
@@ -80,6 +79,8 @@ use HudhaifaS\Forms\FrontendImageField;
 class Book
         extends DataObject
         implements ManageableDataObject {
+
+    private static $table_name = 'Book';
 
     private static $db = array(
         'Name' => 'Varchar(255)',
@@ -360,7 +361,7 @@ class Book
 
         return $schema;
 //        return json_encode($schema, JSON_UNESCAPED_UNICODE);
-        return Convert::array2json($schema);
+        return json_encode($schema);
     }
 
     //////// SociableDataObject ////////

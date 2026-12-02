@@ -24,9 +24,10 @@
  * SOFTWARE.
  */
 
+use SilverStripe\Control\Director;
+use SilverStripe\Model\List\ArrayList;
 use SilverStripe\Assets\Image;
 use SilverStripe\Core\Manifest\ModuleLoader;
-use SilverStripe\ORM\ArrayList;
 use SilverStripe\ORM\DataObject;
 use HudhaifaS\DOM\Model\ManageableDataObject;
 use SilverStripe\Forms\TextField;
@@ -41,6 +42,8 @@ use HudhaifaS\Forms\FrontendImageField;
 class BookAuthor
         extends DataObject
         implements ManageableDataObject {
+
+    private static $table_name = 'BookAuthor';
 
     private static $db = array(
         'Prefix' => 'Varchar(255)',
@@ -161,7 +164,7 @@ class BookAuthor
      * Show this DataObejct in the sitemap.xml
      */
     function AbsoluteLink($action = null) {
-        return \SilverStripe\Control\Director::absoluteURL($this->Link("show/$this->ID"));
+        return Director::absoluteURL($this->Link("show/$this->ID"));
     }
 
     public function getTitle() {

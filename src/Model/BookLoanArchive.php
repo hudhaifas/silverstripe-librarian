@@ -41,6 +41,8 @@ use SilverStripe\View\Requirements;
 class BookLoanArchive
         extends DataObject {
 
+    private static $table_name = 'BookLoanArchive';
+
     /**
      * Default loan period, can be changed from the YML config file
      * @var type 
@@ -167,7 +169,7 @@ class BookLoanArchive
     }
 
     public function getPatron() {
-        return DataObject::get_by_id('Patron', $this->PatronID);
+        return \Patron::get()->byID($this->PatronID);
     }
 
     public function getPatronName() {
@@ -181,7 +183,7 @@ class BookLoanArchive
     }
 
     public function getBook() {
-        return DataObject::get_by_id('BookVolume', $this->BookID);
+        return \BookVolume::get()->byID($this->BookID);
     }
 
     public function getBookTitle() {

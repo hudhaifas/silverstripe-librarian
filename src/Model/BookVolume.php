@@ -24,11 +24,12 @@
  * SOFTWARE.
  */
 
+use SilverStripe\Model\List\ArrayList;
 use SilverStripe\Assets\Image;
 use SilverStripe\Forms\ListboxField;
 use SilverStripe\Forms\NumericField;
 use SilverStripe\Forms\TextField;
-use SilverStripe\ORM\ArrayList;
+use SilverStripe\Core\Validation\ValidationResult;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\Control\Director;
 use HudhaifaS\DOM\Model\ManageableDataObject;
@@ -43,6 +44,8 @@ use SilverStripe\SiteConfig\SiteConfig;
 class BookVolume
         extends DataObject
         implements ManageableDataObject {
+
+    private static $table_name = 'BookVolume';
 
     private static $db = array(
         'SerialNumber' => 'Varchar(20)', // Unique serial number
@@ -97,11 +100,11 @@ class BookVolume
      * Checks before call onBeforeWrite()
      * @return type
      */
-    public function validate() {
+    public function validate(): ValidationResult {
         $result = parent::validate();
 
 //        if (!$this->isAvailable()) {
-//            $result->error(_t('Librarian.IS_BORROWED', 'This book is borrowed until {value}', array(
+//            $result->addError(_t('Librarian.IS_BORROWED', 'This book is borrowed until {value}', array(
 //                'value' => $this->Loan()->DueDate
 //            )));
 //        }
@@ -218,7 +221,7 @@ class BookVolume
 
     //////// ManageableDataObject ////////
     public function getObjectDefaultImage() {
-        
+
     }
 
     public function getObjectEditLink() {
@@ -226,7 +229,7 @@ class BookVolume
     }
 
     public function getObjectEditableImageName() {
-        
+
     }
 
     public function getObjectImage() {
@@ -242,7 +245,7 @@ class BookVolume
     }
 
     public function getObjectNav() {
-        
+
     }
 
     public function getObjectRelated() {

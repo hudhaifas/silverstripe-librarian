@@ -24,9 +24,9 @@
  * SOFTWARE.
  */
 
+use SilverStripe\Model\List\ArrayList;
 use SilverStripe\Assets\Image;
 use SilverStripe\Core\Manifest\ModuleLoader;
-use SilverStripe\ORM\ArrayList;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\Control\Director;
 use HudhaifaS\DOM\Model\ManageableDataObject;
@@ -41,6 +41,8 @@ use HudhaifaS\Forms\FrontendImageField;
 class BookPublisher
         extends DataObject
         implements ManageableDataObject {
+
+    private static $table_name = 'BookPublisher';
 
     private static $db = array(
         'Name' => 'Varchar(255)',

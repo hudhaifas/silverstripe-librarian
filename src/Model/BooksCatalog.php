@@ -24,11 +24,11 @@
  * SOFTWARE.
  */
 
+use SilverStripe\Model\List\ArrayList;
+use SilverStripe\Model\List\PaginatedList;
 use SilverStripe\Forms\CheckboxSetField;
-use SilverStripe\ORM\ArrayList;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\Control\Director;
-use SilverStripe\ORM\PaginatedList;
 
 /**
  *
@@ -37,6 +37,8 @@ use SilverStripe\ORM\PaginatedList;
  */
 class BooksCatalog
         extends DataObject {
+
+    private static $table_name = 'BooksCatalog';
 
     private static $db = array(
         'Title' => 'Varchar(255)',

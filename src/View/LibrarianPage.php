@@ -24,16 +24,15 @@
  * SOFTWARE.
  */
 
+use SilverStripe\Forms\Validation\RequiredFieldsValidator;
+use SilverStripe\Model\List\PaginatedList;
 use SilverStripe\Forms\DateField;
 use SilverStripe\Forms\DropdownField;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\Form;
 use SilverStripe\Forms\FormAction;
 use SilverStripe\Forms\HiddenField;
-use SilverStripe\Forms\RequiredFields;
-use SilverStripe\ORM\ArrayList;
 use SilverStripe\ORM\DataObject;
-use SilverStripe\ORM\PaginatedList;
 use SilverStripe\Security\Group;
 use SilverStripe\Security\Security;
 use SilverStripe\Security\Permission;
@@ -160,7 +159,7 @@ class LibrarianPageController
         );
 
         // Create Validators
-        $validator = new RequiredFields();
+        $validator = new RequiredFieldsValidator();
 
         return new Form($this, 'LendForm', $fields, $actions, $validator);
     }
@@ -173,8 +172,8 @@ class LibrarianPageController
     }
 
     public function doLend($data, $form) {
-        $patron = Patron::get_by_id('Patron', $data['Patrons']);
-        $book = BookVolume::get_by_id('BookVolume', $data['Books']);
+        $patron = \Patron::get()->byID($data['Patrons']);
+        $book = \BookVolume::get()->byID($data['Books']);
 
         LibrarianHelper::lend_book($patron, $book);
         return $this->owner->redirectBack();
@@ -192,12 +191,12 @@ class LibrarianPageController
         );
 
         // Create Validators
-        $validator = new RequiredFields();
+        $validator = new RequiredFieldsValidator();
         return new Form($this, 'ReturnForm', $fields, $actions, $validator);
     }
 
     public function doReturn($data, $form) {
-        $loan = BookLoan::get_by_id('BookLoan', $data['LoanID']);
+        $loan = \BookLoan::get()->byID($data['LoanID']);
 
         LibrarianHelper::return_book($loan);
         return $this->owner->redirectBack();

@@ -24,9 +24,10 @@
  * SOFTWARE.
  */
 
+use SilverStripe\Model\List\ArrayList;
+use SilverStripe\Forms\Validation\RequiredFieldsValidator;
 use SilverStripe\Forms\DropdownField;
-use SilverStripe\Forms\RequiredFields;
-use SilverStripe\ORM\ArrayList;
+use SilverStripe\Core\Validation\ValidationResult;
 use SilverStripe\ORM\DataObject;
 use HudhaifaS\DOM\Model\ManageableDataObject;
 
@@ -38,6 +39,8 @@ use HudhaifaS\DOM\Model\ManageableDataObject;
 class BookLoan
         extends DataObject
         implements ManageableDataObject {
+
+    private static $table_name = 'BookLoan';
 
     /**
      * Default loan period, can be changed from the YML config file
@@ -83,15 +86,15 @@ class BookLoan
 //        return Permission::check('CMS_ACCESS_CMSMain', 'any', $member);
 //    }
 
-    public function validate() {
+    public function validate(): ValidationResult {
         $result = parent::validate();
 
         if (!$this->Patron()->canBorrow()) {
-            $result->error(_t('Librarian.EXCEED_NUMBER', 'This patron has exceeded the allowed number of books ({value})', array(
+            $result->addError(_t('Librarian.EXCEED_NUMBER', 'This patron has exceeded the allowed number of books ({value})', array(
                 'value' => $this->Patron()->MaxLoansNumber
             )));
         } else if (!$this->Book()->isAvailable($this->ID)) {
-            $result->error(_t('Librarian.IS_BORROWED', 'This book is borrowed until {value}', array(
+            $result->addError(_t('Librarian.IS_BORROWED', 'This book is borrowed until {value}', array(
                 'value' => $this->DueDate
             )));
         }
@@ -180,7 +183,7 @@ class BookLoan
     }
 
     public function getObjectEditableImageName() {
-        
+
     }
 
     public function getObjectImage() {
@@ -196,7 +199,7 @@ class BookLoan
     }
 
     public function getObjectNav() {
-        
+
     }
 
     public function getObjectRelated() {
@@ -236,7 +239,7 @@ class BookLoan
     }
 
     public function getCMSValidator() {
-        return new RequiredFields('PatronID', 'BookID', 'LoanDate');
+        return new RequiredFieldsValidator('PatronID', 'BookID', 'LoanDate');
     }
 
     public function isOverdue() {

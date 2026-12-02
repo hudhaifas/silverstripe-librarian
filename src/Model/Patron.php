@@ -24,10 +24,10 @@
  * SOFTWARE.
  */
 
+use SilverStripe\Forms\Validation\RequiredFieldsValidator;
+use SilverStripe\Model\List\ArrayList;
 use SilverStripe\Assets\Image;
 use SilverStripe\Core\Manifest\ModuleLoader;
-use SilverStripe\Forms\RequiredFields;
-use SilverStripe\ORM\ArrayList;
 use SilverStripe\ORM\DataObject;
 use HudhaifaS\DOM\Model\ManageableDataObject;
 
@@ -40,6 +40,8 @@ use HudhaifaS\DOM\Model\ManageableDataObject;
 class Patron
         extends DataObject
         implements ManageableDataObject {
+
+    private static $table_name = 'Patron';
 
     private static $db = array(
         'SerialNumber' => 'Varchar(20)', // Unique codabar number
@@ -99,7 +101,7 @@ class Patron
     }
 
     public function getCMSValidator() {
-        return new RequiredFields('FirstName', 'LastName', 'MaxLoans');
+        return new RequiredFieldsValidator('FirstName', 'LastName', 'MaxLoans');
     }
 
     function Link($action = null) {
@@ -118,7 +120,7 @@ class Patron
     }
 
     public function getObjectEditableImageName() {
-        
+
     }
 
     public function getObjectImage() {
@@ -134,11 +136,11 @@ class Patron
     }
 
     public function getObjectNav() {
-        
+
     }
 
     public function getObjectRelated() {
-        
+
     }
 
     public function getObjectSummary() {

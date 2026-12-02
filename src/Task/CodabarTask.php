@@ -24,6 +24,9 @@
  * SOFTWARE.
  */
 
+use Symfony\Component\Console\Input\InputInterface;
+use SilverStripe\PolyExecution\PolyOutput;
+use Symfony\Component\Console\Command\Command;
 use SilverStripe\Dev\BuildTask;
 
 /**
@@ -34,18 +37,18 @@ use SilverStripe\Dev\BuildTask;
 class CodabarTask
         extends BuildTask {
 
-    protected $title = 'Test Codabar';
-    protected $description = 'Test Codabar';
+    protected string $title = 'Test Codabar';
+    protected static string $description = 'Test Codabar';
 
-    public function run($request) {
+    protected function execute(InputInterface $input, PolyOutput $output): int
+    {
         $codabar = new CodabarNumber(85623145);
-
         $barcode = new Codabar();
         $barcode->setData($codabar->getCodabar());
         $barcode->setDimensions(500, 100);
         $barcode->draw();
-
         echo "<img src='data:image/png;base64,{$barcode->base64()}' /><br />";
+        return Command::SUCCESS;
     }
 
 }

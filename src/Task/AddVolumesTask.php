@@ -24,8 +24,11 @@
  * SOFTWARE.
  */
 
+use Symfony\Component\Console\Input\InputInterface;
+use SilverStripe\PolyExecution\PolyOutput;
+use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Input\InputOption;
 use SilverStripe\Dev\BuildTask;
-use SilverStripe\ORM\DataObject;
 
 /**
  *
@@ -35,35 +38,40 @@ use SilverStripe\ORM\DataObject;
 class AddVolumesTask
         extends BuildTask {
     
-    protected $title = 'Add Volume';
-    protected $description = "
+    protected string $title = 'Add Volume';
+    protected static string $description = "
             Add Volumes objects to the given book copy.
             
             Parameters:
             - copy: Book Copy ID
             - volumes: Number of volumes
             ";
-    protected $enabled = true;
+    /**
+     * @config
+     */
+    private static $is_enabled = true;
 
-    public function run($request) {
-        echo 'Task started..<br />';
-
-        $copyID = $request->getVar('copy');
-        $number = $request->getVar('volumes');
-        $copy = DataObject::get_by_id('BookCopy', $copyID);
-
+    protected function execute(InputInterface $input, PolyOutput $output): int
+    {
+        $output->writeln('Task started..');
+        $copyID = $input->getOption('copy');
+        $number = $input->getOption('volumes');
+        $copy = \BookCopy::get()->byID($copyID);
         $start = $copy->BookVolumes()->Count();
         echo 'Copy (' . $copy->getTitle() . ') has ' . $start . ' of ' . $number . ' volumes.<br />';
         echo 'Adding new ' . ($number - $start) . ' of ' . $number . ' volumes...<br />';
-
         for ($i = $start; $i < $number; $i++) {
             $volume = new BookVolume();
             $volume->TheIndex = ($i + 1);
             $volume->BookCopyID = $copy->ID;
             $volume->write();
         }
-
-        echo 'Task finished.';
+        $output->writeln('Task finished.');
+        return Command::SUCCESS;
+    }
+    public function getOptions(): array
+    {
+        return [new InputOption('copy', null, InputOption::VALUE_REQUIRED, 'Book Copy ID'), new InputOption('volumes', null, InputOption::VALUE_REQUIRED, 'Number of volumes')];
     }
 
 }

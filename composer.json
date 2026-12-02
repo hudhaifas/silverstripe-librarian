@@ -15,13 +15,13 @@
         "issues": "http://github.com/hudhaifas/silverstripe-librarian/issues"
     },
     "require": {
-        "silverstripe/framework": "^5",
-        "silverstripe/cms": "^5",
-        "silverstripe/vendor-plugin": "~2.0.1@stable",
-        "silverstripe/tagfield": "^3.1",
-        "hudhaifas/silverstripe-dataobject-manager": "5.*",
-        "hudhaifas-forks/silverstripe-barcode": "dev-master",
-        "hudhaifas-forks/silverstripe-watermarking": "dev-master"
+        "php": "^8.3",
+        "silverstripe/framework": "^6",
+        "silverstripe/cms": "^6",
+        "silverstripe/tagfield": "^4",
+        "hudhaifas/silverstripe-dataobject-manager": "^6.0",
+        "hudhaifas/silverstripe-barcode": "^6.0",
+        "hudhaifas/silverstripe-watermarking": "^6.0"
     },
     "extra": {
         "installer-name": "librarian",

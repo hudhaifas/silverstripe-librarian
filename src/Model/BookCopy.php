@@ -24,9 +24,9 @@
  * SOFTWARE.
  */
 
+use SilverStripe\Model\List\ArrayList;
 use SilverStripe\Assets\Image;
 use SilverStripe\Core\Manifest\ModuleLoader;
-use SilverStripe\ORM\ArrayList;
 use SilverStripe\ORM\DataObject;
 use HudhaifaS\DOM\Model\ManageableDataObject;
 
@@ -39,6 +39,8 @@ use HudhaifaS\DOM\Model\ManageableDataObject;
 class BookCopy
         extends DataObject
         implements ManageableDataObject {
+
+    private static $table_name = 'BookCopy';
 
     private static $db = array(
         'ISBN' => 'Varchar(20)', // 13 digit number ex; 978-3-16-148410-0
@@ -187,11 +189,11 @@ class BookCopy
     }
 
     public function getObjectEditLink() {
-        
+
     }
 
     public function getObjectEditableImageName() {
-        
+
     }
 
     public function getObjectImage() {
@@ -207,19 +209,19 @@ class BookCopy
     }
 
     public function getObjectNav() {
-        
+
     }
 
     public function getObjectRelated() {
-        
+
     }
 
     public function getObjectSummary() {
-        
+
     }
 
     public function getObjectTabs() {
-        
+
     }
 
     public function getObjectTitle() {

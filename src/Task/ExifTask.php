@@ -24,6 +24,10 @@
  * SOFTWARE.
  */
 
+use Symfony\Component\Console\Input\InputInterface;
+use SilverStripe\PolyExecution\PolyOutput;
+use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Input\InputOption;
 use SilverStripe\Dev\BuildTask;
 
 /**
@@ -34,15 +38,16 @@ use SilverStripe\Dev\BuildTask;
 class ExifTask
         extends BuildTask {
 
-    protected $title = 'Exif Orientation';
-    protected $description = 'Fix images orientation based on the exif meta tag';
+    protected string $title = 'Exif Orientation';
+    protected static string $description = 'Fix images orientation based on the exif meta tag';
     private $quality = 85;
 
-    public function run($request) {
-        $subdir = $request->getVar('dir');
+    protected function execute(InputInterface $input, PolyOutput $output): int
+    {
+        $subdir = $input->getOption('dir');
         $dir = BASE_PATH . '/assets/' . $subdir;
-
         $this->fixDir($dir);
+        return Command::SUCCESS;
     }
 
     function fixDir($dir, $space = '') {
@@ -113,6 +118,10 @@ class ExifTask
 
         echo('Write image file..');
         imagejpeg($modifiedImage, $imagePath, $this->quality);  //save output to file system at full quality
+    }
+    public function getOptions(): array
+    {
+        return [new InputOption('dir', null, InputOption::VALUE_REQUIRED, 'Sub directory of assets to fix')];
     }
 
 }

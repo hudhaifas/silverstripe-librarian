@@ -51,7 +51,7 @@ class LibrarianAdmin
     private static $menu_title = "Library";
     private static $menu_icon = "hudhaifas/silverstripe-librarian: res/images/books.png";
     public $showImportForm = false;
-    private static $tree_class = 'Library';
+    private static $model_class = 'Library';
 
     public function getEditForm($id = null, $fields = null) {
         $form = parent::getEditForm($id, $fields);
