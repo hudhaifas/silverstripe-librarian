@@ -44,7 +44,7 @@ class CodabarTask
 
     protected function execute(InputInterface $input, PolyOutput $output): int
     {
-        $codabar = new CodabarNumber(85623145);
+        $codabar = new CodabarNumber(85623145, 2);
         $barcode = new Codabar();
         $barcode->setData($codabar->getCodabar());
         $barcode->setDimensions(500, 100);
