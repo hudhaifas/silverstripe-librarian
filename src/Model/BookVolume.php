@@ -32,6 +32,8 @@ use SilverStripe\Forms\NumericField;
 use SilverStripe\Forms\TextField;
 use SilverStripe\Core\Validation\ValidationResult;
 use SilverStripe\ORM\DataObject;
+use SilverStripe\ORM\Filters\PartialMatchFilter;
+use SilverStripe\ORM\Search\SearchContext;
 use SilverStripe\Control\Director;
 use HudhaifaS\DOM\Model\ManageableDataObject;
 use SilverStripe\SiteConfig\SiteConfig;

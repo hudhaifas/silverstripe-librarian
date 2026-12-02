@@ -24,6 +24,7 @@
  * SOFTWARE.
  */
 
+use SilverStripe\Model\List\PaginatedList;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\Security\Security;
 

@@ -40,14 +40,30 @@ class SaveTask
         extends BuildTask {
 
     protected string $title = 'Save Dataobject';
+
+    /**
+     * Rewrites every record of a class, so it is not offered in the browser
+     */
+    public static function canRunInBrowser(): bool {
+        return false;
+    }
+
     protected static string $description = 'Resave data objects to call onBeforeWrite';
 
     protected function execute(InputInterface $input, PolyOutput $output): int
     {
-        $clazz = $input->getOption('c');
+        $clazz = (string) $input->getOption('c');
+        // Only a DataObject class may be resaved: DataObject::get() would otherwise be handed any class name
+        if (!$clazz || !class_exists($clazz) || !is_subclass_of($clazz, DataObject::class)) {
+            $output->writeln('The c option must be the name of a DataObject class');
+
+            return Command::FAILURE;
+        }
+
         $objects = DataObject::get($clazz);
+
         foreach ($objects as $object) {
-            echo $object->getTitle() . "<br />";
+            $output->writeln(htmlspecialchars((string) $object->getTitle(), ENT_QUOTES));
             $object->onBeforeWrite();
             $object->write();
         }

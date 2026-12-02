@@ -27,6 +27,7 @@
 use HudhaifaS\Barcode\Codabar;
 use SilverStripe\Model\List\ArrayList;
 use SilverStripe\Model\List\PaginatedList;
+use SilverStripe\Assets\Folder;
 use SilverStripe\Control\Director;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\Security\Security;
@@ -212,23 +213,35 @@ class LibrarianHelper {
      * @return type
      */
     public static function generate_barcode($codabar) {
+        // The code names the file, so it may only hold characters that are safe in a file name
+        $codabar = (string) $codabar;
+        if ($codabar === '' || preg_match('/[^A-Za-z0-9_-]/', $codabar)) {
+            throw new \InvalidArgumentException('A barcode needs a code of letters, digits, "-" or "_"');
+        }
+        $safe = $codabar;
+
         $barcode = new Codabar();
         $barcode->setData($codabar);
         $barcode->setDimensions(600, 100);
         $barcode->draw();
 
-        $filename = 'assets/librarian/barcodes/' . $codabar . '.jpg';
-        $barcode->save(Director::baseFolder() . '/' . $filename);
+        // Draw to a temp file and hand it to the asset store, so it lands wherever assets live (local or S3)
+        $tmp = sys_get_temp_dir() . '/' . uniqid('barcode', true) . '.jpg';
+        try {
+            $barcode->save($tmp);
 
-        $folder = Folder::find_or_make('/librarian/barcodes/');
+            $folder = Folder::find_or_make('/librarian/barcodes/');
 
-        $image = new Image();
-        $image->Filename = $filename;
-        $image->Title = $codabar;
-
-        // TODO This should be auto-detected
-        $image->ParentID = $folder->ID;
-        $image->write();
+            $image = new Image();
+            $image->ParentID = $folder->ID;
+            $image->Title = $codabar;
+            $image->setFromLocalFile($tmp, 'librarian/barcodes/' . $safe . '.jpg');
+            $image->write();
+        } finally {
+            if (is_file($tmp)) {
+                unlink($tmp);
+            }
+        }
 
         return $image->ID;
     }

@@ -25,6 +25,8 @@
  */
 
 use SilverStripe\Admin\ModelAdmin;
+use SilverStripe\Forms\GridField\GridFieldDetailForm;
+use SilverStripe\Subsites\Forms\GridFieldSubsiteDetailForm;
 
 /**
  *
@@ -57,8 +59,9 @@ class LibrarianAdmin
         $form = parent::getEditForm($id, $fields);
 
         $grid = $form->Fields()->dataFieldByName('Library');
-        if ($grid) {
-            $grid->getConfig()->removeComponentsByType('GridFieldDetailForm');
+        // The subsites-aware detail form only exists where silverstripe/subsites is installed
+        if ($grid && class_exists(GridFieldSubsiteDetailForm::class)) {
+            $grid->getConfig()->removeComponentsByType(GridFieldDetailForm::class);
             $grid->getConfig()->addComponent(new GridFieldSubsiteDetailForm());
         }
 

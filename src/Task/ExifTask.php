@@ -28,6 +28,7 @@ use Symfony\Component\Console\Input\InputInterface;
 use SilverStripe\PolyExecution\PolyOutput;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputOption;
+use SilverStripe\Assets\File;
 use SilverStripe\Dev\BuildTask;
 
 /**
@@ -42,27 +43,54 @@ class ExifTask
     protected static string $description = 'Fix images orientation based on the exif meta tag';
     private $quality = 85;
 
+    private $output;
+
+    /**
+     * Writes to the task output, HTML-escaped
+     */
+    private function say($text, $newline = true) {
+        $text = htmlspecialchars((string) $text, ENT_QUOTES);
+        $newline ? $this->output->writeln($text) : $this->output->write($text);
+    }
+
+    /**
+     * Rewrites files in place, so it is not offered in the browser
+     */
+    public static function canRunInBrowser(): bool {
+        return false;
+    }
+
     protected function execute(InputInterface $input, PolyOutput $output): int
     {
-        $subdir = $input->getOption('dir');
-        $dir = BASE_PATH . '/assets/' . $subdir;
+        $this->output = $output;
+
+        // Stay inside the assets folder: resolve symlinks and ".." first, then require the result to sit under it
+        $assets = realpath(ASSETS_PATH);
+        $dir = realpath(ASSETS_PATH . '/' . ltrim((string) $input->getOption('dir'), '/'));
+        if ($assets === false || $dir === false || ($dir !== $assets && strpos($dir . '/', $assets . '/') !== 0)) {
+            $output->writeln('The dir option must be an existing folder inside assets');
+
+            return Command::FAILURE;
+        }
+
         $this->fixDir($dir);
+
         return Command::SUCCESS;
     }
 
     function fixDir($dir, $space = '') {
         $files = scandir($dir);
-        echo($space . 'Dir: ' . $dir . '<br/>');
+        $this->say($space . 'Dir: ' . $dir);
 
         foreach ($files as $file) {
             $path = $dir . '/' . $file;
 
-            if (!in_array($file, array(".", ".."))) {
+            if (!in_array($file, array(".", "..")) && !is_link($path)) {
                 if ($this->isImage($file)) {
-                    echo($space . '&emsp;' . $file);
+                    $this->say($space . '  ' . $file, false);
                     $this->fixOrientation($path);
                 } else if (is_dir($dir . DIRECTORY_SEPARATOR . $file)) {
-                    $this->fixDir($dir . DIRECTORY_SEPARATOR . $file, '&emsp;');
+                    $this->fixDir($dir . DIRECTORY_SEPARATOR . $file, $space . '  ');
                 }
             }
         }
@@ -91,9 +119,9 @@ class ExifTask
             return;
         }
 
-        echo(', orientation: ' . $orientation . '<br/>');
+        $this->say(', orientation: ' . $orientation);
         if (!$orientation) {
-//            echo('Write image file..');
+//            $this->say('Write image file..');
             imagejpeg($source, $imagePath, $this->quality);  //save output to file system at full quality
             return;
         }
@@ -116,7 +144,7 @@ class ExifTask
                 break;
         }
 
-        echo('Write image file..');
+        $this->say('Write image file..');
         imagejpeg($modifiedImage, $imagePath, $this->quality);  //save output to file system at full quality
     }
     public function getOptions(): array
